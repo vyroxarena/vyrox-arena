@@ -4,36 +4,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VYROX ARENA - Free Mini Games</title>
+<title>VYROX ARENA PRO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d19;color:#fff;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px;background:#111b30;border-bottom:2px solid #aaff55}
-header h1{color:#b7f36b;font-size:32px;margin:0}
+body{margin:0;background:#050d19;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:28px 12px;background:#111b30;border-bottom:2px solid #aaff55}
+header h1{color:#aaff55;font-size:32px;margin:8px}
 header p{color:#aab5ca}
-main{max-width:950px;margin:auto;padding:20px}
-.hero{text-align:center;padding:35px 10px}
-.hero h2{font-size:36px;margin:5px}
-.hero p{color:#aab5ca}
-.tag{color:#b7f36b;font-weight:bold}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:#17233b;border:1px solid #344566;padding:22px;border-radius:16px}
-.card .emoji{font-size:42px}
+main{max-width:950px;margin:auto;padding:18px}
+.hero{text-align:center;padding:30px 5px}
+.hero h2{font-size:34px;margin:10px}
+.tag{color:#aaff55;font-weight:bold}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card,.game{background:#17243e;border:1px solid #344566;border-radius:18px;padding:20px}
+.card .emoji{font-size:40px}
 .card h3{margin:10px 0}
 .card p{color:#aab5ca;min-height:35px}
-button{background:#b7f36b;color:#101820;border:0;padding:12px 17px;border-radius:9px;font-weight:bold;cursor:pointer;margin:5px}
+button{background:#aaff55;color:#102018;border:0;padding:13px 18px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;margin:5px}
 button.secondary{background:#344566;color:white}
 button:disabled{opacity:.5}
-#gamebox{display:none;background:#17233b;padding:20px;margin-top:25px;border-radius:16px;text-align:center}
-#playarea{background:#0c1426;padding:18px;border-radius:12px;margin-top:15px;min-height:150px}
-.big{font-size:32px;font-weight:bold;margin:15px}
-.grid{display:grid;grid-template-columns:repeat(3,75px);gap:7px;justify-content:center}
-.grid button{height:70px;font-size:25px;background:#344566;color:white}
-.memory{display:grid;grid-template-columns:repeat(4,60px);gap:7px;justify-content:center}
-.memory button{height:55px;background:#344566;color:white;font-size:23px}
-input{padding:12px;border-radius:8px;width:150px;max-width:100%}
-#snakeCanvas{background:#050a13;max-width:100%;border:2px solid #b7f36b}
-footer{text-align:center;padding:25px;color:#aab5ca}
+.game{display:none;margin-top:25px;text-align:center}
+.panel{background:#091327;border-radius:16px;padding:20px;margin-top:20px}
+h2{color:white}
+.result{font-size:20px;margin:18px 0;min-height:28px}
+input{padding:13px;border-radius:8px;border:0;width:140px;font-size:18px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:20px auto}
+.board button{height:90px;font-size:32px;background:#344566;color:white}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:400px;margin:20px auto}
+.memory button{height:65px;font-size:25px;padding:5px;background:#263957;color:white}
+#snakeCanvas{background:#030712;border:2px solid #aaff55;width:100%;max-width:400px;touch-action:none}
+footer{text-align:center;color:#aab5ca;padding:30px}
+@media(max-width:480px){.memory button{height:55px;font-size:21px}.board button{height:75px}}
 </style>
 </head>
 <body>
@@ -43,220 +44,263 @@ footer{text-align:center;padding:25px;color:#aab5ca}
 </header>
 <main>
 <section class="hero">
-<div class="tag">🔥 5 FREE MINI GAMES 🔥</div>
+<div class="tag">🔥 15 FREE MINI GAMES 🔥</div>
 <h2>ENTER THE ARENA</h2>
 <p>Choose your game. Challenge yourself. Have fun!</p>
 </section>
 <h2>🎯 Choose Your Game</h2>
-<section class="games" id="cards"></section>
-<section id="gamebox">
-<h2 id="gameTitle">Game</h2>
+<div class="games" id="cards"></div>
+<section class="game" id="game">
+<h2 id="gameTitle"></h2>
 <button class="secondary" onclick="closeGame()">✕ Close Game</button>
-<div id="playarea"></div>
+<div class="panel" id="playarea"></div>
 </section>
 </main>
 <footer>© 2026 VYROX ARENA | Made for Gamers</footer>
 <script>
 const games=[
-['❎','Tic Tac Toe','Play against a friend','ttt'],
-['✊','Rock Paper Scissors','Beat the computer','rps'],
-['🧠','Memory Match','Find all matching pairs','memory'],
-['🔢','Guess The Number','Guess from 1 to 100','guess'],
-['🐍','Mini Snake','Collect food and grow','snake']
+["❎","Tic Tac Toe","Play against a friend","ttt"],
+["✊","Rock Paper Scissors","Beat the computer","rps"],
+["🧠","Memory Match","Match all the pairs","memory"],
+["🔢","Guess The Number","Guess from 1 to 100","guess"],
+["🐍","Mini Snake","Collect food and grow","snake"],
+["⚡","Reaction Test","Test your reflexes","reaction"],
+["👆","Click Challenge","Click as fast as you can","click"],
+["➗","Math Master","Solve quick calculations","math"],
+["🎨","Color Match","Find the correct color","color"],
+["🪙","Coin Toss","Heads or tails","coin"],
+["🎲","Lucky Dice","Roll the dice","dice"],
+["🔍","Number Memory","Remember the number","sequence"],
+["⌨️","Typing Speed","Test your typing","typing"],
+["📈","Higher or Lower","Guess the next number","higher"],
+["⚖️","Odd or Even","Choose odd or even","odd"]
 ];
-
-const cards=document.getElementById('cards');
+const cards=document.getElementById("cards");
 games.forEach(g=>{
-const d=document.createElement('div');
-d.className='card';
-d.innerHTML=`<div class="emoji">${g[0]}</div><h3>${g[1]}</h3><p>${g[2]}</p><button>PLAY NOW</button>`;
-d.querySelector('button').onclick=()=>openGame(g[3],g[1]);
+let d=document.createElement("div");
+d.className="card";
+d.innerHTML=`<div class="emoji">${g[0]}</div><h3>${g[1]}</h3><p>${g[2]}</p><button onclick="openGame('${g[3]}')">PLAY NOW</button>`;
 cards.appendChild(d);
 });
-
-const box=document.getElementById('gamebox');
-const area=document.getElementById('playarea');
-let cleanup=null;
-
-function openGame(id,name){
-if(cleanup){cleanup();cleanup=null}
-box.style.display='block';
-document.getElementById('gameTitle').textContent=name;
-area.innerHTML='';
-if(id==='ttt')ttt();
-if(id==='rps')rps();
-if(id==='memory')memory();
-if(id==='guess')guess();
-if(id==='snake')snake();
-box.scrollIntoView({behavior:'smooth'});
+let current="",timer=null,score=0;
+const area=document.getElementById("playarea");
+function show(html){area.innerHTML=html}
+function msg(t){let e=document.getElementById("result");if(e)e.textContent=t}
+function openGame(id){
+clearInterval(timer);current=id;score=0;
+document.getElementById("game").style.display="block";
+document.getElementById("gameTitle").textContent=games.find(g=>g[3]===id)[1];
+document.getElementById("game").scrollIntoView({behavior:"smooth"});
+startGame();
 }
-
 function closeGame(){
-if(cleanup){cleanup();cleanup=null}
-box.style.display='none';
-area.innerHTML='';
+clearInterval(timer);
+document.getElementById("game").style.display="none";
+}
+function startGame(){
+clearInterval(timer);score=0;
+if(current==="ttt")ttt();
+if(current==="rps")rps();
+if(current==="memory")memory();
+if(current==="guess")guess();
+if(current==="snake")snake();
+if(current==="reaction")reaction();
+if(current==="click")clickGame();
+if(current==="math")mathGame();
+if(current==="color")colorGame();
+if(current==="coin")coin();
+if(current==="dice")dice();
+if(current==="sequence")sequence();
+if(current==="typing")typing();
+if(current==="higher")higher();
+if(current==="odd")odd();
+}
+function restart(){startGame()}
+
+// 1. TIC TAC TOE
+function ttt(){
+let b=Array(9).fill(""),turn="X",done=false;
+show(`<div class="board" id="board"></div><div class="result" id="result">Player X's turn</div><button onclick="restart()">Restart</button>`);
+let board=document.getElementById("board");
+b.forEach((_,i)=>{
+let x=document.createElement("button");x.onclick=()=>move(i);board.appendChild(x);
+});
+function move(i){
+if(b[i]||done)return;
+b[i]=turn;board.children[i].textContent=turn;
+let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+if(wins.some(w=>w.every(n=>b[n]===turn))){msg("🎉 Player "+turn+" wins!");done=true;return}
+if(b.every(Boolean)){msg("It's a draw!");done=true;return}
+turn=turn==="X"?"O":"X";msg("Player "+turn+"'s turn");
+}
 }
 
-function ttt(){
-let board=Array(9).fill('');
-let turn='X',finished=false;
-const grid=document.createElement('div');
-grid.className='grid';
-const status=document.createElement('p');
-status.textContent="Player X's turn";
-area.append(grid,status);
-const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-board.forEach((v,i)=>{
-const b=document.createElement('button');
-b.textContent='';
+// 2. ROCK PAPER SCISSORS
+function rps(){
+show(`<p>Choose your move!</p><button onclick="playRPS('Rock')">✊ Rock</button><button onclick="playRPS('Paper')">✋ Paper</button><button onclick="playRPS('Scissors')">✌️ Scissors</button><div class="result" id="result"></div><p id="score"></p>`);
+}
+function playRPS(v){
+let a=["Rock","Paper","Scissors"][Math.floor(Math.random()*3)];
+let r=v===a?"Draw!":((v==="Rock"&&a==="Scissors")||(v==="Paper"&&a==="Rock")||(v==="Scissors"&&a==="Paper"))?"🎉 You win!":"Computer wins!";
+msg("You: "+v+" | Computer: "+a+" | "+r);
+}
+
+// 3. MEMORY MATCH
+function memory(){
+let arr=["🎧","🌈","🍎","🚀","🐼","🍕","⭐","⚽", "🎧","🌈","🍎","🚀","🐼","🍕","⭐","⚽"];
+arr.sort(()=>Math.random()-.5);
+let first=null,lock=false,matched=0;
+show(`<div class="memory" id="mem"></div><div class="result" id="result">Find matching pairs!</div><button onclick="restart()">Restart</button>`);
+let grid=document.getElementById("mem");
+arr.forEach((v,i)=>{
+let b=document.createElement("button");b.textContent="❔";
 b.onclick=()=>{
-if(finished||board[i])return;
-board[i]=turn;b.textContent=turn;
-if(wins.some(w=>w.every(n=>board[n]===turn))){
-status.textContent='🎉 Player '+turn+' wins!';
-finished=true;
-}else if(board.every(Boolean)){
-status.textContent="It's a draw!";
-finished=true;
+if(lock||b.dataset.done||b===first)return;
+b.textContent=v;
+if(!first){first=b;return}
+lock=true;
+if(first.textContent===b.textContent){
+first.dataset.done="1";b.dataset.done="1";matched+=2;first=null;lock=false;
+if(matched===16)msg("🏆 YOU WON!");
 }else{
-turn=turn==='X'?'O':'X';
-status.textContent="Player "+turn+"'s turn";
+let old=first;first=null;
+setTimeout(()=>{old.textContent="❔";b.textContent="❔";lock=false},700);
 }
 };
 grid.appendChild(b);
 });
-const reset=document.createElement('button');
-reset.textContent='Restart';
-reset.onclick=()=>openGame('ttt','Tic Tac Toe');
-area.append(reset);
 }
 
-function rps(){
-const choices=['Rock','Paper','Scissors'];
-area.innerHTML='<p>Choose your move!</p>';
-const result=document.createElement('div');
-result.className='big';
-choices.forEach(c=>{
-const b=document.createElement('button');
-b.textContent=c;
-b.onclick=()=>{
-const computer=choices[Math.floor(Math.random()*3)];
-let answer;
-if(c===computer)answer="DRAW!";
-else if((c==='Rock'&&computer==='Scissors')||(c==='Paper'&&computer==='Rock')||(c==='Scissors'&&computer==='Paper'))answer='YOU WIN! 🎉';
-else answer='COMPUTER WINS!';
-result.textContent='You: '+c+' | Computer: '+computer+' | '+answer;
-};
-area.append(b);
-});
-area.append(result);
-}
-
-function memory(){
-const vals=['🍎','🚀','🐼','⚽','🌈','🎧','🍕','⭐','🍎','🚀','🐼','⚽','🌈','🎧','🍕','⭐'];
-vals.sort(()=>Math.random()-.5);
-let first=null,lock=false,matches=0;
-const grid=document.createElement('div');
-grid.className='memory';
-const status=document.createElement('p');
-status.textContent='Find all 8 pairs!';
-area.append(grid,status);
-vals.forEach(v=>{
-const b=document.createElement('button');
-b.textContent='?';
-b.onclick=()=>{
-if(lock||b.disabled||b===first)return;
-b.textContent=v;
-if(!first){first=b;return}
-if(first.textContent===v){
-first.disabled=true;b.disabled=true;
-first=null;matches++;
-if(matches===8)status.textContent='🏆 YOU WON!';
-}else{
-lock=true;
-const old=first;
-setTimeout(()=>{
-old.textContent='?';b.textContent='?';
-first=null;lock=false;
-},700);
-}
-};
-grid.append(b);
-});
-const reset=document.createElement('button');
-reset.textContent='Restart';
-reset.onclick=()=>openGame('memory','Memory Match');
-area.append(reset);
-}
-
+// 4. GUESS NUMBER
+let secret=0,attempt=0;
 function guess(){
-let secret=Math.floor(Math.random()*100)+1;
-let tries=0;
-area.innerHTML='<p>Guess my secret number between 1 and 100!</p><input id="guessInput" type="number" min="1" max="100" placeholder="Enter number"><button id="guessBtn">GUESS</button><p id="guessResult"></p><p id="guessCount"></p><button id="guessReset" class="secondary">Restart</button>';
-document.getElementById('guessBtn').onclick=()=>{
-const input=document.getElementById('guessInput');
-const n=Number(input.value);
-const result=document.getElementById('guessResult');
-if(!input.value||n<1||n>100){result.textContent='Enter a number from 1 to 100';return}
-tries++;
-if(n===secret){result.textContent='🎉 CORRECT! YOU WON!';}
-else if(n<secret){result.textContent='Too LOW! Try higher.';}
-else{result.textContent='Too HIGH! Try lower.';}
-document.getElementById('guessCount').textContent='Attempts: '+tries;
-if(n===secret)document.getElementById('guessBtn').disabled=true;
-};
-document.getElementById('guessReset').onclick=()=>openGame('guess','Guess The Number');
+secret=Math.floor(Math.random()*100)+1;attempt=0;
+show(`<p>Guess my secret number between 1 and 100!</p><input id="guessInput" type="number" min="1" max="100" placeholder="Your guess"><button onclick="checkGuess()">GUESS</button><div class="result" id="result"></div><p id="attempts"></p><button onclick="restart()">Restart</button>`);
+}
+function checkGuess(){
+let n=Number(document.getElementById("guessInput").value);
+if(!n||n<1||n>100){msg("Enter a number from 1 to 100");return}
+attempt++;
+msg(n===secret?"🎉 CORRECT! YOU WON!":n<secret?"Too low! Try higher.":"Too high! Try lower.");
+document.getElementById("attempts").textContent="Attempts: "+attempt;
 }
 
+// 5. MINI SNAKE
 function snake(){
-area.innerHTML='<p>Use arrow buttons or keyboard arrows to move. Collect the green food!</p><canvas id="snakeCanvas" width="300" height="300"></canvas><p id="snakeScore">Score: 0</p><div><button onclick="snakeTurn(0,-1)">⬆️</button></div><div><button onclick="snakeTurn(-1,0)">⬅️</button><button onclick="snakeTurn(0,1)">⬇️</button><button onclick="snakeTurn(1,0)">➡️</button></div><button id="snakeRestart" class="secondary">Restart</button>';
-const canvas=document.getElementById('snakeCanvas');
-const ctx=canvas.getContext('2d');
-let body=[{x:7,y:7}],dir={x:1,y:0};
-let food={x:3,y:4},score=0,alive=true,timer;
-window.snakeTurn=(x,y)=>{
-if(x!==-dir.x||y!==-dir.y)dir={x,y};
-};
-function key(e){
-const map={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
-if(map[e.key]){
-snakeTurn(...map[e.key]);
-e.preventDefault();
-}
-}
-document.addEventListener('keydown',key);
+let s=[{x:5,y:5}],food={x:10,y:10},dir={x:1,y:0},dead=false;
+show(`<p>Use arrow buttons to move. Collect the green food!</p><canvas id="snakeCanvas" width="400" height="400"></canvas><div class="result" id="result">Score: 0</div><div><button onclick="change(0,-1)">⬆️</button><br><button onclick="change(-1,0)">⬅️</button><button onclick="change(0,1)">⬇️</button><button onclick="change(1,0)">➡️</button></div><button onclick="restart()">Restart</button>`);
+let c=document.getElementById("snakeCanvas"),ctx=c.getContext("2d");
 function draw(){
-ctx.clearRect(0,0,300,300);
-ctx.fillStyle='#b7f36b';
-ctx.fillRect(food.x*20,food.y*20,18,18);
-ctx.fillStyle='#8b7cff';
-body.forEach(p=>ctx.fillRect(p.x*20,p.y*20,18,18));
+ctx.fillStyle="#030712";ctx.fillRect(0,0,400,400);
+ctx.fillStyle="#aaff55";ctx.fillRect(food.x*20,food.y*20,18,18);
+ctx.fillStyle="#9674ff";s.forEach(p=>ctx.fillRect(p.x*20,p.y*20,18,18));
 }
-function tick(){
-if(!alive)return;
-const head={x:body[0].x+dir.x,y:body[0].y+dir.y};
-if(head.x<0||head.y<0||head.x>=15||head.y>=15||body.some(p=>p.x===head.x&&p.y===head.y)){
-alive=false;
-document.getElementById('snakeScore').textContent='GAME OVER! Score: '+score;
-return;
-}
-body.unshift(head);
-if(head.x===food.x&&head.y===food.y){
-score++;
-document.getElementById('snakeScore').textContent='Score: '+score;
-do{food={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)}}while(body.some(p=>p.x===food.x&&p.y===food.y));
-}else body.pop();
+window.change=(x,y)=>{if(x!==-dir.x||y!==-dir.y)dir={x,y}};
+function step(){
+if(dead)return;
+let h={x:s[0].x+dir.x,y:s[0].y+dir.y};
+if(h.x<0||h.x>=20||h.y<0||h.y>=20||s.some(p=>p.x===h.x&&p.y===h.y)){dead=true;msg("GAME OVER! Score: "+score);return}
+s.unshift(h);
+if(h.x===food.x&&h.y===food.y){score++;food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)};msg("Score: "+score)}
+else s.pop();
 draw();
-timer=setTimeout(tick,140);
 }
-draw();
-timer=setTimeout(tick,140);
-cleanup=()=>{
-alive=false;
-clearTimeout(timer);
-document.removeEventListener('keydown',key);
-};
-document.getElementById('snakeRestart').onclick=()=>openGame('snake','Mini Snake');
+draw();timer=setInterval(step,180);
+}
+
+// 6. REACTION TEST
+function reaction(){
+show(`<p>Press START and wait for green!</p><button onclick="beginReaction()">START</button><div class="result" id="result">Ready?</div>`);
+}
+function beginReaction(){
+let e=document.getElementById("result");e.textContent="Wait...";
+let delay=1000+Math.random()*3000;
+timer=setTimeout(()=>{
+e.textContent="🟢 CLICK NOW!";
+let start=Date.now();
+e.onclick=()=>{e.onclick=null;msg("Your reaction: "+(Date.now()-start)+" ms")};
+},delay);
+}
+
+// 7. CLICK CHALLENGE
+function clickGame(){
+let count=0,left=10;
+show(`<p>Click as many times as possible in 10 seconds!</p><h2 id="count">0</h2><button id="clicker" onclick="hitClick()">CLICK!</button><div class="result" id="result">Press start</div><button onclick="beginClick()">Start</button>`);
+}
+function beginClick(){
+score=0;let left=10;document.getElementById("count").textContent="0";
+document.getElementById("result").textContent="10 seconds!";
+timer=setInterval(()=>{left--;document.getElementById("result").textContent=left+" seconds left";if(left<=0){clearInterval(timer);document.getElementById("result").textContent="🏆 Score: "+score}},1000);
+}
+function hitClick(){if(timer){score++;document.getElementById("count").textContent=score}}
+
+// 8. MATH MASTER
+function mathGame(){newMath()}
+function newMath(){
+let a=Math.ceil(Math.random()*20),b=Math.ceil(Math.random()*20),op=["+","-","×"][Math.floor(Math.random()*3)];
+let ans=op==="+"?a+b:op==="-"?a-b:a*b;
+show(`<h2>${a} ${op} ${b} = ?</h2><input id="answer" type="number"><button onclick="checkMath(${ans})">SUBMIT</button><div class="result" id="result"></div><button onclick="newMath()">Next Question</button>`);
+}
+function checkMath(a){msg(Number(document.getElementById("answer").value)===a?"🎉 Correct!":"❌ Try again!")}
+
+// 9. COLOR MATCH
+function colorGame(){
+let colors=["RED","BLUE","GREEN","YELLOW","PURPLE"];
+let word=colors[Math.floor(Math.random()*5)],shown=colors[Math.floor(Math.random()*5)];
+show(`<p>Choose the actual color name shown below:</p><h1 style="color:${shown.toLowerCase()}">${word}</h1>${colors.map(c=>`<button onclick="msg('${c===shown?"Correct! 🎉":"Wrong! Try again"}')">${c}</button>`).join("")}<div class="result" id="result"></div><button onclick="colorGame()">Next</button>`);
+}
+
+// 10. COIN TOSS
+function coin(){
+show(`<p>Choose heads or tails</p><button onclick="toss('Heads')">HEADS</button><button onclick="toss('Tails')">TAILS</button><div class="result" id="result"></div>`);
+}
+function toss(v){let r=Math.random()<.5?"Heads":"Tails";msg("🪙 "+r+"! "+(v===r?"You win!":"Try again!"))}
+
+// 11. DICE
+function dice(){
+show(`<p>Roll the lucky dice!</p><h1 id="die">🎲</h1><button onclick="rollDice()">ROLL DICE</button><div class="result" id="result"></div>`);
+}
+function rollDice(){let n=Math.ceil(Math.random()*6);document.getElementById("die").textContent=["","⚀","⚁","⚂","⚃","⚄","⚅"][n];msg("You rolled "+n)}
+
+// 12. NUMBER MEMORY
+function sequence(){
+let n=Math.floor(100+Math.random()*900),shown=true;
+show(`<p>Remember this number!</p><h1 id="number">${n}</h1><button onclick="hideNumber()">HIDE NUMBER</button><div id="answerBox"></div><div class="result" id="result"></div>`);
+window.memNumber=n;
+}
+function hideNumber(){
+document.getElementById("number").textContent="???";
+document.getElementById("answerBox").innerHTML='<input id="memAnswer" type="number" placeholder="Number"><button onclick="msg(Number(document.getElementById(\'memAnswer\').value)===window.memNumber?\'Correct! 🏆\':\'Not quite!\')">CHECK</button>';
+}
+
+// 13. TYPING SPEED
+function typing(){
+let words=["I love playing games","Welcome to Vyrox Arena","Challenge yourself today","Gaming is super fun"];
+let w=words[Math.floor(Math.random()*words.length)];
+show(`<p>Type this sentence:</p><h3>${w}</h3><input id="typed" style="width:90%" placeholder="Type here"><button onclick="checkTyping('${w}')">CHECK</button><div class="result" id="result"></div>`);
+}
+function checkTyping(w){msg(document.getElementById("typed").value===w?"🏆 Perfect typing!":"Check your spelling and try again.")}
+
+// 14. HIGHER OR LOWER
+let higherNum=0;
+function higher(){
+higherNum=Math.ceil(Math.random()*50);
+show(`<p>Current number:</p><h1 id="highNum">${higherNum}</h1><p>Will the next number be higher or lower?</p><button onclick="nextHigher('higher')">HIGHER</button><button onclick="nextHigher('lower')">LOWER</button><div class="result" id="result"></div>`);
+}
+function nextHigher(choice){
+let n=Math.ceil(Math.random()*50),old=higherNum;
+msg("Next number: "+n+" — "+(n===old?"Draw!":(choice==="higher"&&n>old)||(choice==="lower"&&n<old)?"🎉 Correct!":"Wrong!"));
+higherNum=n;document.getElementById("highNum").textContent=n;
+}
+
+// 15. ODD OR EVEN
+function odd(){
+let n=Math.ceil(Math.random()*100);
+show(`<h1 id="oddNum">${n}</h1><p>Is this number odd or even?</p><button onclick="checkOdd('odd')">ODD</button><button onclick="checkOdd('even')">EVEN</button><div class="result" id="result"></div><button onclick="odd()">Next Number</button>`);
+}
+function checkOdd(v){
+let n=Number(document.getElementById("oddNum").textContent);
+msg(n%2===0?(v==="even"?"Correct! 🎉":"Wrong!"):v==="odd"?"Correct! 🎉":"Wrong!");
 }
 </script>
 </body>
