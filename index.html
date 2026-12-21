@@ -3,304 +3,323 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VYROX ARENA PRO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYROX ARENA | Mini Games</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#050d19;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:28px 12px;background:#111b30;border-bottom:2px solid #aaff55}
-header h1{color:#aaff55;font-size:32px;margin:8px}
-header p{color:#aab5ca}
-main{max-width:950px;margin:auto;padding:18px}
-.hero{text-align:center;padding:30px 5px}
-.hero h2{font-size:34px;margin:10px}
-.tag{color:#aaff55;font-weight:bold}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card,.game{background:#17243e;border:1px solid #344566;border-radius:18px;padding:20px}
-.card .emoji{font-size:40px}
-.card h3{margin:10px 0}
-.card p{color:#aab5ca;min-height:35px}
-button{background:#aaff55;color:#102018;border:0;padding:13px 18px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;margin:5px}
-button.secondary{background:#344566;color:white}
-button:disabled{opacity:.5}
-.game{display:none;margin-top:25px;text-align:center}
-.panel{background:#091327;border-radius:16px;padding:20px;margin-top:20px}
-h2{color:white}
-.result{font-size:20px;margin:18px 0;min-height:28px}
-input{padding:13px;border-radius:8px;border:0;width:140px;font-size:18px}
-.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:20px auto}
-.board button{height:90px;font-size:32px;background:#344566;color:white}
-.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:400px;margin:20px auto}
-.memory button{height:65px;font-size:25px;padding:5px;background:#263957;color:white}
-#snakeCanvas{background:#030712;border:2px solid #aaff55;width:100%;max-width:400px;touch-action:none}
-footer{text-align:center;color:#aab5ca;padding:30px}
-@media(max-width:480px){.memory button{height:55px;font-size:21px}.board button{height:75px}}
+body{
+ margin:0;background:#090d1b;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{
+ padding:28px 12px;
+ background:linear-gradient(120deg,#171044,#071b35,#102c49);
+ border-bottom:2px solid #00eaff;
+}
+h1{font-size:34px;color:#00eaff;margin:5px}
+header p{color:#b8c7e8}
+.container{max-width:950px;margin:auto;padding:18px}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.stat{background:#151d35;padding:12px 20px;border-radius:12px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:22px 0}
+.game{
+ background:#151d35;border:1px solid #29385e;
+ border-radius:14px;padding:17px 8px;cursor:pointer;
+ color:white;font-size:15px;transition:.2s;
+}
+.game:hover{transform:translateY(-4px);border-color:#00eaff}
+.game span{display:block;font-size:30px;margin-bottom:8px}
+#play{
+ display:none;background:#121a30;border:1px solid #00d9ff;
+ border-radius:18px;padding:20px;margin-top:20px;
+}
+button{
+ background:#00cde9;color:#07111c;border:0;
+ padding:12px 18px;border-radius:9px;
+ font-weight:bold;cursor:pointer;margin:5px;
+}
+button:hover{background:#70efff}
+input{
+ padding:12px;border-radius:8px;border:1px solid #00d9ff;
+ background:#0b1225;color:white;font-size:17px;
+ width:150px;max-width:90%;
+}
+#output{font-size:19px;min-height:45px;margin:16px 0}
+#board{display:grid;grid-template-columns:repeat(3,85px);gap:7px;justify-content:center}
+.cell{height:85px;font-size:30px;background:#202d4c;color:white}
+#memory{display:grid;grid-template-columns:repeat(4,65px);gap:8px;justify-content:center}
+.mem{height:65px;font-size:24px;background:#28385e;color:white}
+#colorBox{height:100px;border-radius:12px;margin:15px auto;max-width:230px}
+footer{padding:25px;color:#7184a9;font-size:13px}
+@media(max-width:400px){
+ h1{font-size:27px}
+ #board{grid-template-columns:repeat(3,75px)}
+ .cell{height:75px}
+ #memory{grid-template-columns:repeat(4,55px)}
+ .mem{height:55px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🎮 VYROX ARENA</h1>
-<p>QUICK PLAY. BIG FUN. FREE GAMES.</p>
+<h1>⚡ VYROX ARENA</h1>
+<p>ENTER THE ARENA • PLAY • WIN • REPEAT</p>
 </header>
-<main>
-<section class="hero">
-<div class="tag">🔥 15 FREE MINI GAMES 🔥</div>
-<h2>ENTER THE ARENA</h2>
-<p>Choose your game. Challenge yourself. Have fun!</p>
+
+<div class="container">
+<div class="stats">
+<div class="stat">🏆 Best: <b id="best">0</b></div>
+<div class="stat">🎮 Games: <b>10</b></div>
+</div>
+
+<h2>🔥 CHOOSE YOUR GAME</h2>
+<div class="games" id="games">
+<div class="game" onclick="start('tic')"><span>⭕</span>Tic Tac Toe</div>
+<div class="game" onclick="start('rps')"><span>✊</span>Rock Paper Scissors</div>
+<div class="game" onclick="start('memory')"><span>🧠</span>Memory Match</div>
+<div class="game" onclick="start('guess')"><span>🎯</span>Guess Number</div>
+<div class="game" onclick="start('tap')"><span>⚡</span>Speed Tap</div>
+<div class="game" onclick="start('higher')"><span>📈</span>Higher or Lower</div>
+<div class="game" onclick="start('typing')"><span>⌨️</span>Typing Speed</div>
+<div class="game" onclick="start('number')"><span>🔢</span>Number Memory</div>
+<div class="game" onclick="start('math')"><span>➕</span>Math Master</div>
+<div class="game" onclick="start('color')"><span>🎨</span>Color Match</div>
+</div>
+
+<section id="play">
+<h2 id="gameTitle">Game</h2>
+<div id="output">Let's Play!</div>
+<div id="controls"></div>
+<button onclick="back()">🏠 Home</button>
+<button onclick="start(current)">🔄 Restart</button>
 </section>
-<h2>🎯 Choose Your Game</h2>
-<div class="games" id="cards"></div>
-<section class="game" id="game">
-<h2 id="gameTitle"></h2>
-<button class="secondary" onclick="closeGame()">✕ Close Game</button>
-<div class="panel" id="playarea"></div>
-</section>
-</main>
-<footer>© 2026 VYROX ARENA | Made for Gamers</footer>
+</div>
+
+<footer>© 2026 VYROX ARENA | PLAY SMART. WIN BIG.</footer>
+
 <script>
-const games=[
-["❎","Tic Tac Toe","Play against a friend","ttt"],
-["✊","Rock Paper Scissors","Beat the computer","rps"],
-["🧠","Memory Match","Match all the pairs","memory"],
-["🔢","Guess The Number","Guess from 1 to 100","guess"],
-["🐍","Mini Snake","Collect food and grow","snake"],
-["⚡","Reaction Test","Test your reflexes","reaction"],
-["👆","Click Challenge","Click as fast as you can","click"],
-["➗","Math Master","Solve quick calculations","math"],
-["🎨","Color Match","Find the correct color","color"],
-["🪙","Coin Toss","Heads or tails","coin"],
-["🎲","Lucky Dice","Roll the dice","dice"],
-["🔍","Number Memory","Remember the number","sequence"],
-["⌨️","Typing Speed","Test your typing","typing"],
-["📈","Higher or Lower","Guess the next number","higher"],
-["⚖️","Odd or Even","Choose odd or even","odd"]
-];
-const cards=document.getElementById("cards");
-games.forEach(g=>{
-let d=document.createElement("div");
-d.className="card";
-d.innerHTML=`<div class="emoji">${g[0]}</div><h3>${g[1]}</h3><p>${g[2]}</p><button onclick="openGame('${g[3]}')">PLAY NOW</button>`;
-cards.appendChild(d);
-});
-let current="",timer=null,score=0;
-const area=document.getElementById("playarea");
-function show(html){area.innerHTML=html}
-function msg(t){let e=document.getElementById("result");if(e)e.textContent=t}
-function openGame(id){
-clearInterval(timer);current=id;score=0;
-document.getElementById("game").style.display="block";
-document.getElementById("gameTitle").textContent=games.find(g=>g[3]===id)[1];
-document.getElementById("game").scrollIntoView({behavior:"smooth"});
-startGame();
+let current='',score=0,timer=null,seconds=0;
+let best=Number(localStorage.getItem('vyroxBest')||0);
+document.getElementById('best').textContent=best;
+
+function save(n=1){
+ score+=n;
+ if(score>best){
+ best=score;
+ localStorage.setItem('vyroxBest',best);
+ document.getElementById('best').textContent=best;
+ }
 }
-function closeGame(){
-clearInterval(timer);
-document.getElementById("game").style.display="none";
+function stop(){clearInterval(timer);timer=null}
+function start(g){
+ stop();current=g;score=0;seconds=0;
+ document.getElementById('games').style.display='none';
+ document.getElementById('play').style.display='block';
+ let names={
+ tic:'Tic Tac Toe',rps:'Rock Paper Scissors',
+ memory:'Memory Match',guess:'Guess The Number',
+ tap:'Speed Tap Challenge',higher:'Higher or Lower',
+ typing:'Typing Speed',number:'Number Memory',
+ math:'Math Master',color:'Color Match'
+ };
+ document.getElementById('gameTitle').textContent=names[g];
+ document.getElementById('output').textContent='Ready? Let’s Play!';
+ document.getElementById('controls').innerHTML='';
+ window[g]();
 }
-function startGame(){
-clearInterval(timer);score=0;
-if(current==="ttt")ttt();
-if(current==="rps")rps();
-if(current==="memory")memory();
-if(current==="guess")guess();
-if(current==="snake")snake();
-if(current==="reaction")reaction();
-if(current==="click")clickGame();
-if(current==="math")mathGame();
-if(current==="color")colorGame();
-if(current==="coin")coin();
-if(current==="dice")dice();
-if(current==="sequence")sequence();
-if(current==="typing")typing();
-if(current==="higher")higher();
-if(current==="odd")odd();
+function back(){
+ stop();
+ document.getElementById('play').style.display='none';
+ document.getElementById('games').style.display='grid';
 }
-function restart(){startGame()}
+function out(t){document.getElementById('output').textContent=t}
+function controls(t){document.getElementById('controls').innerHTML=t}
+function clock(n,done){
+ stop();seconds=n;out('⏱️ '+seconds+' seconds');
+ timer=setInterval(()=>{
+ seconds--;
+ let el=document.getElementById('output');
+ if(el)el.textContent='⏱️ '+seconds+' seconds | Score: '+score;
+ if(seconds<=0){stop();done()}
+ },1000);
+}
 
 // 1. TIC TAC TOE
-function ttt(){
-let b=Array(9).fill(""),turn="X",done=false;
-show(`<div class="board" id="board"></div><div class="result" id="result">Player X's turn</div><button onclick="restart()">Restart</button>`);
-let board=document.getElementById("board");
-b.forEach((_,i)=>{
-let x=document.createElement("button");x.onclick=()=>move(i);board.appendChild(x);
-});
-function move(i){
-if(b[i]||done)return;
-b[i]=turn;board.children[i].textContent=turn;
-let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-if(wins.some(w=>w.every(n=>b[n]===turn))){msg("🎉 Player "+turn+" wins!");done=true;return}
-if(b.every(Boolean)){msg("It's a draw!");done=true;return}
-turn=turn==="X"?"O":"X";msg("Player "+turn+"'s turn");
-}
+function tic(){
+ let b=Array(9).fill('');
+ let turn='X',over=false;
+ controls('<div id="board"></div>');
+ let board=document.getElementById('board');
+ b.forEach((_,i)=>{
+ let c=document.createElement('button');
+ c.className='cell';c.onclick=()=>move(i);board.appendChild(c);
+ });
+ function move(i){
+ if(over||b[i])return;
+ b[i]=turn;board.children[i].textContent=turn;
+ if(win(turn)){
+ over=true;out(turn+' WINS! 🏆');save(3);return;
+ }
+ if(b.every(Boolean)){over=true;out('DRAW! 🤝');return}
+ turn=turn==='X'?'O':'X';out('Your turn: '+turn);
+ }
+ function win(p){
+ return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(a=>a.every(i=>b[i]===p));
+ }
+ out('You are X. Make your move!');
 }
 
 // 2. ROCK PAPER SCISSORS
 function rps(){
-show(`<p>Choose your move!</p><button onclick="playRPS('Rock')">✊ Rock</button><button onclick="playRPS('Paper')">✋ Paper</button><button onclick="playRPS('Scissors')">✌️ Scissors</button><div class="result" id="result"></div><p id="score"></p>`);
-}
-function playRPS(v){
-let a=["Rock","Paper","Scissors"][Math.floor(Math.random()*3)];
-let r=v===a?"Draw!":((v==="Rock"&&a==="Scissors")||(v==="Paper"&&a==="Rock")||(v==="Scissors"&&a==="Paper"))?"🎉 You win!":"Computer wins!";
-msg("You: "+v+" | Computer: "+a+" | "+r);
+ controls(['Rock','Paper','Scissors'].map(x=>
+ '<button onclick="rpsPlay(\''+x+'\')">'+x+'</button>').join(''));
+ window.rpsPlay=function(x){
+ let a=['Rock','Paper','Scissors'][Math.floor(Math.random()*3)];
+ let result=x===a?'Draw':(
+ (x==='Rock'&&a==='Scissors')||
+ (x==='Paper'&&a==='Rock')||
+ (x==='Scissors'&&a==='Paper')?'You Win! 🏆':'Computer Wins!');
+ if(result==='You Win! 🏆')save();
+ out('You: '+x+' | Computer: '+a+' | '+result);
+ };
 }
 
 // 3. MEMORY MATCH
+let emojis=['🍎','🚀','🎮','⭐','🐱','💎','⚽','🔥'];
 function memory(){
-let arr=["🎧","🌈","🍎","🚀","🐼","🍕","⭐","⚽", "🎧","🌈","🍎","🚀","🐼","🍕","⭐","⚽"];
-arr.sort(()=>Math.random()-.5);
-let first=null,lock=false,matched=0;
-show(`<div class="memory" id="mem"></div><div class="result" id="result">Find matching pairs!</div><button onclick="restart()">Restart</button>`);
-let grid=document.getElementById("mem");
-arr.forEach((v,i)=>{
-let b=document.createElement("button");b.textContent="❔";
-b.onclick=()=>{
-if(lock||b.dataset.done||b===first)return;
-b.textContent=v;
-if(!first){first=b;return}
-lock=true;
-if(first.textContent===b.textContent){
-first.dataset.done="1";b.dataset.done="1";matched+=2;first=null;lock=false;
-if(matched===16)msg("🏆 YOU WON!");
-}else{
-let old=first;first=null;
-setTimeout(()=>{old.textContent="❔";b.textContent="❔";lock=false},700);
-}
-};
-grid.appendChild(b);
-});
+ let arr=[...emojis,...emojis].sort(()=>Math.random()-.5);
+ let first=null,lock=false,matches=0;
+ controls('<div id="memory"></div>');
+ let grid=document.getElementById('memory');
+ arr.forEach((v,i)=>{
+ let c=document.createElement('button');
+ c.className='mem';c.textContent='❓';
+ c.onclick=()=>{
+ if(lock||c.textContent!=='❓')return;
+ c.textContent=v;
+ if(!first){first={c,v};return}
+ if(first.v===v){
+ matches++;save();first=null;
+ if(matches===8)out('PERFECT! ALL MATCHED! 🏆');
+ }else{
+ lock=true;let old=first.c;first=null;
+ setTimeout(()=>{old.textContent='❓';c.textContent='❓';lock=false},650);
+ }
+ };
+ grid.appendChild(c);
+ });
+ out('Find all 8 matching pairs!');
 }
 
-// 4. GUESS NUMBER
-let secret=0,attempt=0;
+// 4. GUESS THE NUMBER
 function guess(){
-secret=Math.floor(Math.random()*100)+1;attempt=0;
-show(`<p>Guess my secret number between 1 and 100!</p><input id="guessInput" type="number" min="1" max="100" placeholder="Your guess"><button onclick="checkGuess()">GUESS</button><div class="result" id="result"></div><p id="attempts"></p><button onclick="restart()">Restart</button>`);
-}
-function checkGuess(){
-let n=Number(document.getElementById("guessInput").value);
-if(!n||n<1||n>100){msg("Enter a number from 1 to 100");return}
-attempt++;
-msg(n===secret?"🎉 CORRECT! YOU WON!":n<secret?"Too low! Try higher.":"Too high! Try lower.");
-document.getElementById("attempts").textContent="Attempts: "+attempt;
-}
-
-// 5. MINI SNAKE
-function snake(){
-let s=[{x:5,y:5}],food={x:10,y:10},dir={x:1,y:0},dead=false;
-show(`<p>Use arrow buttons to move. Collect the green food!</p><canvas id="snakeCanvas" width="400" height="400"></canvas><div class="result" id="result">Score: 0</div><div><button onclick="change(0,-1)">⬆️</button><br><button onclick="change(-1,0)">⬅️</button><button onclick="change(0,1)">⬇️</button><button onclick="change(1,0)">➡️</button></div><button onclick="restart()">Restart</button>`);
-let c=document.getElementById("snakeCanvas"),ctx=c.getContext("2d");
-function draw(){
-ctx.fillStyle="#030712";ctx.fillRect(0,0,400,400);
-ctx.fillStyle="#aaff55";ctx.fillRect(food.x*20,food.y*20,18,18);
-ctx.fillStyle="#9674ff";s.forEach(p=>ctx.fillRect(p.x*20,p.y*20,18,18));
-}
-window.change=(x,y)=>{if(x!==-dir.x||y!==-dir.y)dir={x,y}};
-function step(){
-if(dead)return;
-let h={x:s[0].x+dir.x,y:s[0].y+dir.y};
-if(h.x<0||h.x>=20||h.y<0||h.y>=20||s.some(p=>p.x===h.x&&p.y===h.y)){dead=true;msg("GAME OVER! Score: "+score);return}
-s.unshift(h);
-if(h.x===food.x&&h.y===food.y){score++;food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)};msg("Score: "+score)}
-else s.pop();
-draw();
-}
-draw();timer=setInterval(step,180);
+ let n=Math.floor(Math.random()*100)+1,tries=0;
+ controls('<input id="guessInput" type="number" placeholder="1 to 100"><button onclick="guessCheck()">Guess</button>');
+ window.guessCheck=()=>{
+ let v=Number(document.getElementById('guessInput').value);
+ if(v<1||v>100||!v){out('Enter a number from 1 to 100');return}
+ tries++;
+ if(v===n){out('CORRECT! 🎉 Attempts: '+tries);save(3)}
+ else out(v<n?'Too LOW! ⬆️':'Too HIGH! ⬇️');
+ };
+ out('Guess the secret number!');
 }
 
-// 6. REACTION TEST
-function reaction(){
-show(`<p>Press START and wait for green!</p><button onclick="beginReaction()">START</button><div class="result" id="result">Ready?</div>`);
-}
-function beginReaction(){
-let e=document.getElementById("result");e.textContent="Wait...";
-let delay=1000+Math.random()*3000;
-timer=setTimeout(()=>{
-e.textContent="🟢 CLICK NOW!";
-let start=Date.now();
-e.onclick=()=>{e.onclick=null;msg("Your reaction: "+(Date.now()-start)+" ms")};
-},delay);
+// 5. SPEED TAP
+function tap(){
+ let count=0,done=false;
+ controls('<button id="tapButton" style="font-size:23px;padding:25px">TAP ME! ⚡</button>');
+ let btn=document.getElementById('tapButton');
+ btn.onclick=()=>{if(!done){count++;out('Taps: '+count)}};
+ clock(10,()=>{done=true;out('TIME UP! Your taps: '+count);save(count)});
 }
 
-// 7. CLICK CHALLENGE
-function clickGame(){
-let count=0,left=10;
-show(`<p>Click as many times as possible in 10 seconds!</p><h2 id="count">0</h2><button id="clicker" onclick="hitClick()">CLICK!</button><div class="result" id="result">Press start</div><button onclick="beginClick()">Start</button>`);
-}
-function beginClick(){
-score=0;let left=10;document.getElementById("count").textContent="0";
-document.getElementById("result").textContent="10 seconds!";
-timer=setInterval(()=>{left--;document.getElementById("result").textContent=left+" seconds left";if(left<=0){clearInterval(timer);document.getElementById("result").textContent="🏆 Score: "+score}},1000);
-}
-function hitClick(){if(timer){score++;document.getElementById("count").textContent=score}}
-
-// 8. MATH MASTER
-function mathGame(){newMath()}
-function newMath(){
-let a=Math.ceil(Math.random()*20),b=Math.ceil(Math.random()*20),op=["+","-","×"][Math.floor(Math.random()*3)];
-let ans=op==="+"?a+b:op==="-"?a-b:a*b;
-show(`<h2>${a} ${op} ${b} = ?</h2><input id="answer" type="number"><button onclick="checkMath(${ans})">SUBMIT</button><div class="result" id="result"></div><button onclick="newMath()">Next Question</button>`);
-}
-function checkMath(a){msg(Number(document.getElementById("answer").value)===a?"🎉 Correct!":"❌ Try again!")}
-
-// 9. COLOR MATCH
-function colorGame(){
-let colors=["RED","BLUE","GREEN","YELLOW","PURPLE"];
-let word=colors[Math.floor(Math.random()*5)],shown=colors[Math.floor(Math.random()*5)];
-show(`<p>Choose the actual color name shown below:</p><h1 style="color:${shown.toLowerCase()}">${word}</h1>${colors.map(c=>`<button onclick="msg('${c===shown?"Correct! 🎉":"Wrong! Try again"}')">${c}</button>`).join("")}<div class="result" id="result"></div><button onclick="colorGame()">Next</button>`);
-}
-
-// 10. COIN TOSS
-function coin(){
-show(`<p>Choose heads or tails</p><button onclick="toss('Heads')">HEADS</button><button onclick="toss('Tails')">TAILS</button><div class="result" id="result"></div>`);
-}
-function toss(v){let r=Math.random()<.5?"Heads":"Tails";msg("🪙 "+r+"! "+(v===r?"You win!":"Try again!"))}
-
-// 11. DICE
-function dice(){
-show(`<p>Roll the lucky dice!</p><h1 id="die">🎲</h1><button onclick="rollDice()">ROLL DICE</button><div class="result" id="result"></div>`);
-}
-function rollDice(){let n=Math.ceil(Math.random()*6);document.getElementById("die").textContent=["","⚀","⚁","⚂","⚃","⚄","⚅"][n];msg("You rolled "+n)}
-
-// 12. NUMBER MEMORY
-function sequence(){
-let n=Math.floor(100+Math.random()*900),shown=true;
-show(`<p>Remember this number!</p><h1 id="number">${n}</h1><button onclick="hideNumber()">HIDE NUMBER</button><div id="answerBox"></div><div class="result" id="result"></div>`);
-window.memNumber=n;
-}
-function hideNumber(){
-document.getElementById("number").textContent="???";
-document.getElementById("answerBox").innerHTML='<input id="memAnswer" type="number" placeholder="Number"><button onclick="msg(Number(document.getElementById(\'memAnswer\').value)===window.memNumber?\'Correct! 🏆\':\'Not quite!\')">CHECK</button>';
-}
-
-// 13. TYPING SPEED
-function typing(){
-let words=["I love playing games","Welcome to Vyrox Arena","Challenge yourself today","Gaming is super fun"];
-let w=words[Math.floor(Math.random()*words.length)];
-show(`<p>Type this sentence:</p><h3>${w}</h3><input id="typed" style="width:90%" placeholder="Type here"><button onclick="checkTyping('${w}')">CHECK</button><div class="result" id="result"></div>`);
-}
-function checkTyping(w){msg(document.getElementById("typed").value===w?"🏆 Perfect typing!":"Check your spelling and try again.")}
-
-// 14. HIGHER OR LOWER
-let higherNum=0;
+// 6. HIGHER OR LOWER
 function higher(){
-higherNum=Math.ceil(Math.random()*50);
-show(`<p>Current number:</p><h1 id="highNum">${higherNum}</h1><p>Will the next number be higher or lower?</p><button onclick="nextHigher('higher')">HIGHER</button><button onclick="nextHigher('lower')">LOWER</button><div class="result" id="result"></div>`);
-}
-function nextHigher(choice){
-let n=Math.ceil(Math.random()*50),old=higherNum;
-msg("Next number: "+n+" — "+(n===old?"Draw!":(choice==="higher"&&n>old)||(choice==="lower"&&n<old)?"🎉 Correct!":"Wrong!"));
-higherNum=n;document.getElementById("highNum").textContent=n;
+ let n=Math.floor(Math.random()*13)+1,streak=0;
+ function show(){
+ controls('<h3>Current card: '+n+'</h3><button onclick="higherPick(\'Higher\')">⬆️ Higher</button><button onclick="higherPick(\'Lower\')">⬇️ Lower</button>');
+ }
+ window.higherPick=(choice)=>{
+ let next=Math.floor(Math.random()*13)+1;
+ if((choice==='Higher'&&next>n)||(choice==='Lower'&&next<n)){
+ streak++;save();n=next;out('Correct! Streak: '+streak);show();
+ }else if(next===n){n=next;out('Same card! Try again.');show()}
+ else{out('Game Over! Final streak: '+streak);controls('<button onclick="higher()">Play Again</button>')}
+ };
+ out('Predict the next number!');show();
 }
 
-// 15. ODD OR EVEN
-function odd(){
-let n=Math.ceil(Math.random()*100);
-show(`<h1 id="oddNum">${n}</h1><p>Is this number odd or even?</p><button onclick="checkOdd('odd')">ODD</button><button onclick="checkOdd('even')">EVEN</button><div class="result" id="result"></div><button onclick="odd()">Next Number</button>`);
+// 7. TYPING SPEED
+function typing(){
+ let words=['gaming','victory','challenge','computer','javascript','awesome','keyboard','champion'];
+ let word=words[Math.floor(Math.random()*words.length)];
+ controls('<h2>'+word+'</h2><input id="typeInput" placeholder="Type here"><button onclick="typeCheck()">Submit</button>');
+ window.typeCheck=()=>{
+ let v=document.getElementById('typeInput').value.trim();
+ if(v.toLowerCase()===word){
+ out('Correct! Great typing! 🎉');save(2);
+ }else out('Not quite! Try again.');
+ };
 }
-function checkOdd(v){
-let n=Number(document.getElementById("oddNum").textContent);
-msg(n%2===0?(v==="even"?"Correct! 🎉":"Wrong!"):v==="odd"?"Correct! 🎉":"Wrong!");
+
+// 8. NUMBER MEMORY
+function number(){
+ let level=3,sequence='';
+ function show(){
+ sequence=Array.from({length:level},()=>Math.floor(Math.random()*10)).join('');
+ out('Remember this number: '+sequence);
+ controls('<button onclick="numberReady()">I Remember!</button>');
+ }
+ window.numberReady=()=>{
+ out('Now enter the number you saw.');
+ controls('<input id="numInput" placeholder="Your answer"><button onclick="numberCheck()">Check</button>');
+ };
+ window.numberCheck=()=>{
+ let v=document.getElementById('numInput').value;
+ if(v===sequence){level++;save(2);out('Correct! Level '+level);setTimeout(show,900)}
+ else{out('Wrong! The number was '+sequence+'. Final level: '+(level-1))}
+ };
+ show();
+}
+
+// 9. MATH MASTER
+function math(){
+ let a,b,ans;
+ function next(){
+ a=Math.floor(Math.random()*20)+1;
+ b=Math.floor(Math.random()*20)+1;
+ ans=a+b;
+ out(a+' + '+b+' = ?');
+ controls('<input id="mathInput" type="number" placeholder="Answer"><button onclick="mathCheck()">Submit</button>');
+ }
+ window.mathCheck=()=>{
+ if(Number(document.getElementById('mathInput').value)===ans){
+ save();out('Correct! 🔥');setTimeout(next,600);
+ }else out('Incorrect! Try again.');
+ };
+ next();
+}
+
+// 10. COLOR MATCH
+function color(){
+ let colors=['Red','Blue','Green','Yellow','Purple'];
+ let correct='';
+ function next(){
+ correct=colors[Math.floor(Math.random()*colors.length)];
+ let shown=colors[Math.floor(Math.random()*colors.length)];
+ let css={Red:'#ff3030',Blue:'#258bff',Green:'#24d66d',Yellow:'#ffdb38',Purple:'#b45bff'};
+ out('Select the color: '+correct);
+ controls('<div id="colorBox" style="background:'+css[shown]+'"></div>'+
+ '<p>What color is the box?</p>'+
+ colors.map(c=>'<button onclick="colorPick(\''+c+'\')">'+c+'</button>').join(''));
+ }
+ window.colorPick=(c)=>{
+ if(c===correct){save();out('Correct! 🎯');setTimeout(next,600)}
+ else{out('Wrong! Try again.');}
+ };
+ next();
 }
 </script>
 </body>
