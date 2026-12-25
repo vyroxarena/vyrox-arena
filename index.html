@@ -322,5 +322,42 @@ function color(){
  next();
 }
 </script>
+ <script>
+/* VYROX ARENA PRO - Player Score System */
+
+const VYROX_SCORE_KEY = "vyrox_player_scores";
+
+function savePlayerScore(playerName, gameName, score) {
+    let scores = JSON.parse(
+        localStorage.getItem(VYROX_SCORE_KEY) || "[]"
+    );
+
+    scores.push({
+        player: playerName,
+        game: gameName,
+        score: Number(score),
+        date: new Date().toISOString()
+    });
+
+    localStorage.setItem(
+        VYROX_SCORE_KEY,
+        JSON.stringify(scores)
+    );
+
+    return true;
+}
+
+function getPlayerScores() {
+    return JSON.parse(
+        localStorage.getItem(VYROX_SCORE_KEY) || "[]"
+    );
+}
+
+function getLeaderboard() {
+    return getPlayerScores().sort(
+        (a, b) => b.score - a.score
+    );
+}
+ </script>
 </body>
 </html>
